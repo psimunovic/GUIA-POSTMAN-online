@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academia Interactiva de Postman • Curso Completo (25 Páginas)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            postman: {
+              orange: '#FF6C37',
+              orangeHover: '#e55a27',
+              dark: '#1C272B',
+              codeBg: '#1E1E1E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Estilos personalizados y reglas de impresión para el certificado */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-printable, #certificate-printable * {
+        visibility: visible;
+      }
+      #certificate-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        box-shadow: none !important;
+        border: 4px double #FF6C37 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F9FAFB] text-[#1C272B] antialiased selection:bg-orange-100 selection:text-[#FF6C37]">
+
+  <!-- Barra superior móvil -->
+  <header class="lg:hidden sticky top-0 z-30 bg-white border-b border-gray-200 px-4 py-3 flex items-center justify-between shadow-sm">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-[#FF6C37] flex items-center justify-center text-white font-bold shadow-sm">
+        <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+      </div>
+      <div>
+        <span class="font-bold text-sm block leading-none">Postman Academy</span>
+        <span id="mobile-page-indicator" class="text-[11px] text-gray-500">Lección 1 de 25</span>
+      </div>
+    </div>
+    <button
+      id="mobile-menu-btn"
+      class="p-2 rounded-lg border border-gray-200 text-gray-700 hover:bg-gray-50 active:scale-95 transition"
+      aria-label="Abrir menú"
+    >
+      <i data-lucide="menu" id="mobile-menu-icon" class="w-5 h-5"></i>
+    </button>
+  </header>
+
+  <!-- Overlay móvil -->
+  <div id="mobile-overlay" class="fixed inset-0 bg-black/40 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- SIDEBAR IZQUIERDO FIJO -->
+    <aside
+      id="sidebar"
+      class="fixed lg:sticky top-0 left-0 z-40 h-screen w-80 bg-white border-r border-gray-200 flex flex-col transition-transform duration-200 ease-in-out -translate-x-full lg:translate-x-0 shrink-0"
+    >
+      <!-- Cabecera de Marca y Progreso -->
+      <div class="p-5 border-b border-gray-200">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-[#FF6C37] flex items-center justify-center text-white font-extrabold shadow-sm">
+              <i data-lucide="play" class="w-4 h-4 fill-current ml-0.5"></i>
+            </div>
+            <div>
+              <h1 class="font-extrabold text-base text-[#1C272B] leading-tight">Curso Postman Pro</h1>
+              <p class="text-xs text-gray-500">Guía interactiva • 25 Páginas</p>
+            </div>
+          </div>
+          <button
+            id="reset-progress-btn"
+            title="Reiniciar progreso del curso"
+            class="p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+          >
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Barra de progreso global -->
+        <div class="bg-gray-50 p-3 rounded-xl border border-gray-200/80">
+          <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+            <span class="text-gray-600">Progreso del curso</span>
+            <span id="progress-percent" class="text-[#FF6C37]">0%</span>
+          </div>
+          <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+            <div
+              id="progress-bar"
+              class="h-full bg-[#FF6C37] transition-all duration-300 rounded-full"
+              style="width: 0%"
+            ></div>
+          </div>
+          <p id="progress-text" class="text-[11px] text-gray-500 mt-1.5">0 de 25 páginas completadas</p>
+        </div>
+
+        <!-- Buscador en tiempo real -->
+        <div class="relative mt-3">
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="search-input"
+            placeholder="Buscar lección, método o tema..."
+            class="w-full pl-9 pr-3 py-2 text-xs bg-gray-50 border border-gray-200 rounded-lg focus:outline-none focus:bg-white focus:ring-2 focus:ring-[#FF6C37]/40 focus:border-[#FF6C37] transition"
+          />
+        </div>
+      </div>
+
+      <!-- Navegación por Módulos y 25 Lecciones -->
+      <nav id="sidebar-nav" class="flex-1 overflow-y-auto p-3 space-y-2"></nav>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL DE CONTENIDO -->
+    <main class="flex-1 min-w-0 flex flex-col justify-between">
+      <div class="max-w-4xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-10">
+        <!-- Breadcrumbs y Metadatos -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div class="flex items-center gap-2 text-xs font-medium text-gray-500">
+            <span id="lesson-badge-number" class="px-2.5 py-1 rounded-md bg-orange-50 text-[#FF6C37] font-bold border border-orange-200/70">
+              Página 1 de 25
+            </span>
+            <span>•</span>
+            <span id="lesson-module-name">Módulo 1: Fundamentos y Definición</span>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <span id="lesson-http-badge"></span>
+            <span id="lesson-duration" class="text-xs text-gray-500 bg-white px-2.5 py-1 rounded-md border border-gray-200">
+              Lectura: 4 min
+            </span>
+          </div>
+        </div>
+
+        <!-- Contenedor Dinámico de la Lección -->
+        <article id="lesson-article" class="bg-white border border-gray-200 rounded-2xl p-6 sm:p-9 shadow-sm"></article>
+
+        <!-- Barra Inferior de Navegación Secuencial -->
+        <div class="mt-6 bg-white border border-gray-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <button
+            id="btn-prev"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border border-gray-200 text-gray-700 hover:bg-gray-50 disabled:opacity-40 disabled:pointer-events-none transition-colors"
+          >
+            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            Anterior
+          </button>
+
+          <button
+            id="btn-toggle-complete"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border transition-colors"
+          >
+            <!-- Renderizado dinámicamente -->
+          </button>
+
+          <button
+            id="btn-next"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#FF6C37] hover:bg-[#e55a27] text-white shadow-sm transition-colors"
+          >
+            <!-- Renderizado dinámicamente -->
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- LÓGICA DE DATOS E INTERACTIVIDAD -->
+  <script>
+    // =========================================================================
+    // 1. ESTRUCTURA DE MÓDULOS Y CONTENIDO COMPLETO DE LAS 25 LECCIONES
+    // =========================================================================
+    const MODULES = [
+      { id: 1, title: 'Módulo 1: Fundamentos y Definición' },
+      { id: 2, title: 'Módulo 2: Peticiones HTTP y Anatomía' },
+      { id: 3, title: 'Módulo 3: Variables, Entornos y Scripting' },
+      { id: 4, title: 'Módulo 4: Ejemplo Práctico Paso a Paso' },
+      { id: 5, title: 'Módulo 5: Ejercicio Final y Certificado' }
+    ];
+
+    const LESSONS = [
+      // MÓDULO 1: FUNDAMENTOS Y DEFINICIÓN (Páginas 1 a 6)
+      {
+        id: 1,
+        moduleId: 1,
+        title: '¿Qué es Postman? Definición e Historia',
+        duration: '4 min',
+        method: null,
+        summary: 'Conoce la plataforma estándar de la industria para diseñar, probar, documentar y monitorear APIs modernas.',
+        sections: [
+          {
+            heading: 'Definición esencial',
+            body: 'Postman es una plataforma colaborativa integral para el desarrollo y prueba de APIs (Interfaces de Programación de Aplicaciones). Nacida en 2012 como una extensión de Google Chrome creada por Abhinav Asthana para simplificar el envío de peticiones HTTP, hoy es utilizada por más de 30 millones de desarrolladores y QA engineers en todo el mundo.'
+          },
+          {
+            heading: 'El rol de Postman en el ciclo de vida de una API',
+            body: 'Antes de Postman, probar un endpoint requería escribir comandos complejos en terminal con cURL o crear clientes provisionales en código. Postman ofrece una interfaz gráfica intuitiva donde puedes construir peticiones HTTP, inspeccionar respuestas en tiempo real, automatizar pruebas con JavaScript y compartir colecciones con todo tu equipo.'
+          }
+        ],
+        keyTakeaways: [
+          'Elimina la necesidad de escribir código cliente solo para verificar si un servidor responde correctamente.',
+          'Soporta APIs REST, GraphQL, SOAP, WebSockets y gRPC.',
+          'Sincroniza el trabajo en la nube mediante Workspaces colaborativos.'
+        ]
+      },
+      {
+        id: 2,
+        moduleId: 1,
+        title: '¿Para qué sirve Postman? Casos de Uso',
+        duration: '5 min',
+        method: null,
+        summary: 'Explora las capacidades principales que convierten a Postman en una navaja suiza para equipos de software.',
+        sections: [
+          {
+            heading: '1. Pruebas Exploratorias y Depuración',
+            body: 'Permite enviar peticiones manuales con distintos parámetros, encabezados y cuerpos (JSON, formularios, archivos) para verificar cómo reacciona el backend ante datos válidos o erróneos.'
+          },
+          {
+            heading: '2. Automatización de Pruebas (Testing)',
+            body: 'Mediante su motor de ejecución basado en Node.js, puedes escribir aserciones en JavaScript para validar códigos de estado, tiempos de respuesta y estructura de datos de forma automática.'
+          },
+          {
+            heading: '3. Documentación, Mocking y Monitoreo',
+            body: 'Postman genera documentación web pública o privada a partir de tus colecciones, crea servidores simulados (Mock Servers) para que el frontend trabaje antes de que el backend esté terminado, y ejecuta monitores programados para vigilar la salud de tus APIs en producción.'
+          }
+        ],
+        table: {
+          headers: ['Capacidad', 'Beneficio Principal', 'Rol que más lo usa'],
+          rows: [
+            ['API Client', 'Envío rápido de peticiones HTTP/HTTPS', 'Desarrolladores Backend / Frontend'],
+            ['Automated Testing', 'Regresión continua y validación de contratos', 'QA Automation Engineers'],
+            ['Mock Servers', 'Simulación de respuestas sin backend real', 'Desarrolladores Frontend / Mobile'],
+            ['API Documentation', 'Guías interactivas siempre actualizadas', 'Tech Leads / Integradores']
+          ]
+        }
+      },
+      {
+        id: 3,
+        moduleId: 1,
+        title: 'Arquitectura Cliente-Servidor y APIs REST',
+        duration: '5 min',
+        method: 'GET',
+        summary: 'Comprende los fundamentos de comunicación web sobre los que opera Postman cada vez que presionas "Send".',
+        sections: [
+          {
+            heading: 'El modelo Petición - Respuesta (Request - Response)',
+            body: 'Cuando usas Postman, tu computadora actúa como el Cliente. Al enviar una petición (Request) a una dirección URL específica, el Servidor procesa la solicitud, consulta su base de datos si es necesario y devuelve una Respuesta (Response) compuesta por un código de estado, encabezados y un cuerpo de datos (generalmente en formato JSON).'
+          },
+          {
+            heading: 'Principios de una API RESTful',
+            body: 'REST (Representational State Transfer) es el estilo arquitectónico más común en la web. Se caracteriza por ser sin estado (Stateless): cada petición desde Postman debe contener toda la información necesaria (como tokens de autenticación) porque el servidor no guarda memoria de peticiones anteriores.'
+          }
+        ],
+        code: {
+          language: 'json',
+          title: 'Ejemplo de intercambio JSON típico en una API REST',
+          content: `{
+  "recurso": "usuario",
+  "id": 104,
+  "nombre": "Camila Soto",
+  "rol": "QA Engineer",
+  "activo": true
+}`
+        }
+      },
+      {
+        id: 4,
+        moduleId: 1,
+        title: 'Postman Desktop vs. Postman Web',
+        duration: '4 min',
+        method: null,
+        summary: 'Aprende cuándo utilizar la versión web en el navegador y cuándo instalar la aplicación de escritorio.',
+        sections: [
+          {
+            heading: 'Postman Web (go.postman.co)',
+            body: 'Permite acceder a tus colecciones desde cualquier navegador sin instalar nada. Es ideal para revisar documentación, colaborar en equipo y probar APIs públicas alojadas en internet.'
+          },
+          {
+            heading: 'El rol del Postman Desktop Agent',
+            body: 'Por seguridad de los navegadores (políticas CORS), una página web no puede enviar peticiones directamente a servidores locales como http://localhost:3000. Para resolverlo, Postman ofrece el Desktop Agent: un micro-servicio ligero que actúa como puente entre tu navegador y tu red local, o bien puedes usar directamente la aplicación nativa Postman Desktop.'
+          }
+        ],
+        keyTakeaways: [
+          'Usa Postman Web + Desktop Agent si prefieres trabajar desde el navegador.',
+          'Usa Postman Desktop App si realizas pruebas intensivas con certificados locales, proxies o archivos del sistema.'
+        ]
+      },
+      {
+        id: 5,
+        moduleId: 1,
+        title: 'Anatomía de la Interfaz de Postman',
+        duration: '5 min',
+        method: null,
+        summary: 'Domina cada panel del espacio de trabajo para navegar con fluidez y rapidez.',
+        sections: [
+          {
+            heading: '1. Barra Lateral Izquierda (Sidebar)',
+            body: 'Aquí viven tus Colecciones (Collections), Entornos (Environments), Servidores Mock, Monitores e Historial (History) de todas las peticiones enviadas recientemente.'
+          },
+          {
+            heading: '2. El Workbench (Área Central)',
+            body: 'Funciona por pestañas similares a un navegador. La mitad superior es el Constructor de Peticiones (Request Builder), donde eliges el método HTTP, escribes la URL y configuras Params, Authorization, Headers, Body y Scripts.'
+          },
+          {
+            heading: '3. Visor de Respuestas (Response Viewer)',
+            body: 'Ubicado en la mitad inferior del Workbench. Muestra el cuerpo devuelto (Pretty, Raw, Preview), las Cookies, los Headers de respuesta y una barra de métricas clave: Status Code (ej. 200 OK), Time (ej. 145 ms) y Size (ej. 1.42 KB).'
+          }
+        ]
+      },
+      {
+        id: 6,
+        moduleId: 1,
+        title: 'Workspaces y Colecciones',
+        duration: '4 min',
+        method: null,
+        summary: 'Organiza tus proyectos de API como un profesional evitando peticiones sueltas y desordenadas.',
+        sections: [
+          {
+            heading: 'Workspaces (Espacios de Trabajo)',
+            body: 'Son contenedores de alto nivel que separan tus proyectos. Existen tres tipos: Personal (solo para ti), Team (para colaborar en tiempo real con compañeros de empresa) y Public (visibles para toda la comunidad global de Postman).'
+          },
+          {
+            heading: 'Collections (Colecciones) y Carpetas',
+            body: 'Una Colección es una carpeta inteligente que agrupa peticiones relacionadas (por ejemplo, "API E-Commerce"). Dentro de una colección puedes crear subcarpetas por módulo (Usuarios, Productos, Pagos), definir variables compartidas y configurar autenticación heredada para todas las peticiones hijas.'
+          }
+        ],
+        keyTakeaways: [
+          'Nunca dejes peticiones importantes solo en el Historial; guárdalas siempre dentro de una Colección con un nombre descriptivo.',
+          'Usa verbos claros al nombrar peticiones, por ejemplo: "Obtener lista de usuarios" o "Crear nuevo pedido".'
+        ]
+      },
+
+      // MÓDULO 2: PETICIONES HTTP Y ANATOMÍA (Páginas 7 a 13)
+      {
+        id: 7,
+        moduleId: 2,
+        title: 'Métodos HTTP Esenciales (CRUD)',
+        duration: '6 min',
+        method: 'POST',
+        summary: 'Domina los cinco verbos HTTP fundamentales y entiende el concepto clave de idempotencia.',
+        sections: [
+          {
+            heading: 'El lenguaje de acciones en la web',
+            body: 'El método HTTP indica al servidor qué acción deseas realizar sobre un recurso específico. En APIs REST, estos verbos se mapean directamente con las operaciones CRUD (Crear, Leer, Actualizar, Eliminar).'
+          },
+          {
+            heading: '¿Qué es la idempotencia?',
+            body: 'Un método es idempotente si ejecutar la misma petición una vez o diez veces seguidas produce exactamente el mismo estado en el servidor. GET, PUT y DELETE son idempotentes; POST no lo es (enviar diez veces un POST crea diez registros nuevos).'
+          }
+        ],
+        table: {
+          headers: ['Método', 'Operación CRUD', '¿Lleva Body?', '¿Es Idempotente?'],
+          rows: [
+            ['GET', 'Leer / Consultar recursos', 'No', 'Sí'],
+            ['POST', 'Crear un nuevo recurso', 'Sí', 'No'],
+            ['PUT', 'Reemplazar un recurso completo', 'Sí', 'Sí'],
+            ['PATCH', 'Modificar parcialmente un recurso', 'Sí', 'No necesariamente'],
+            ['DELETE', 'Eliminar un recurso existente', 'Opcional', 'Sí']
+          ]
+        }
+      },
+      {
+        id: 8,
+        moduleId: 2,
+        title: 'URLs, Endpoints y Path Variables',
+        duration: '5 min',
+        method: 'GET',
+        summary: 'Aprende a construir rutas dinámicas en Postman utilizando parámetros de ruta.',
+        sections: [
+          {
+            heading: 'Anatomía de un Endpoint',
+            body: 'Un endpoint combina la URL base del servidor (ej. https://api.tienda.com/v1) con la ruta específica del recurso (ej. /productos). Juntos forman el destino exacto al que Postman enviará la petición.'
+          },
+          {
+            heading: 'Path Variables (Variables de Ruta)',
+            body: 'Cuando necesitas consultar o editar un elemento puntual, se utiliza un identificador en la ruta. En Postman puedes escribir dos puntos seguidos del nombre del parámetro, por ejemplo: /usuarios/:id. Automáticamente se habilitará una sección "Path Variables" en la pestaña Params para que asignes el valor sin editar la URL.'
+          }
+        ],
+        code: {
+          language: 'text',
+          title: 'Sintaxis de Path Variable en Postman',
+          content: `GET https://api.ejemplo.com/v1/clientes/:clienteId/facturas/:facturaId
+
+# En la pestaña Params -> Path Variables:
+# clienteId = 450
+# facturaId = 2026-009`
+        }
+      },
+      {
+        id: 9,
+        moduleId: 2,
+        title: 'Query Parameters (Parámetros de Consulta)',
+        duration: '5 min',
+        method: 'GET',
+        summary: 'Filtra, ordena y pagina resultados enviando pares clave-valor al final de la URL.',
+        sections: [
+          {
+            heading: '¿Cómo funcionan los Query Params?',
+            body: 'Los Query Parameters van al final de la URL después de un signo de interrogación (?) y se separan entre sí mediante el símbolo ampersand (&). Se usan principalmente en peticiones GET para filtrar colecciones sin alterar la ruta del recurso.'
+          },
+          {
+            heading: 'Ventaja de la pestaña Params en Postman',
+            body: 'En lugar de escribir manualmente caracteres especiales o codificar espacios (%20), usa la tabla Key-Value de la pestaña Params. Postman codifica automáticamente los valores y permite activar o desactivar filtros con una casilla de verificación.'
+          }
+        ],
+        code: {
+          language: 'text',
+          title: 'URL resultante al usar Key-Value en Params',
+          content: `GET https://jsonplaceholder.typicode.com/comments?postId=1&email=Eliseo@gardner.biz
+
+# Claves configuradas en Postman:
+# Key: postId  | Value: 1
+# Key: email   | Value: Eliseo@gardner.biz`
+        }
+      },
+      {
+        id: 10,
+        moduleId: 2,
+        title: 'Headers (Encabezados HTTP)',
+        duration: '5 min',
+        method: 'POST',
+        summary: 'Configura los metadatos esenciales que indican al servidor cómo interpretar tus datos.',
+        sections: [
+          {
+            heading: 'Metadatos de la comunicación',
+            body: 'Los Headers son pares clave-valor que viajan ocultos en la cabecera de la petición y de la respuesta. Informan sobre el formato del contenido, el idioma preferido, credenciales de seguridad o políticas de caché.'
+          },
+          {
+            heading: 'Encabezados más importantes en Postman',
+            body: 'Postman añade automáticamente encabezados ocultos necesarios (como Host, User-Agent o Content-Length), pero tú controlarás frecuentemente Content-Type (indica qué formato envías) y Accept (indica qué formato esperas recibir).'
+          }
+        ],
+        table: {
+          headers: ['Header', 'Valor Común', 'Propósito'],
+          rows: [
+            ['Content-Type', 'application/json', 'Indica al servidor que el Body está en formato JSON'],
+            ['Accept', 'application/json', 'Solicita que la respuesta venga serializada en JSON'],
+            ['Authorization', 'Bearer eyJhbGci...', 'Transporta el token de acceso del usuario'],
+            ['x-api-key', 'live_98a7sd6f87a6', 'Encabezado personalizado para llaves de API']
+          ]
+        }
+      },
+      {
+        id: 11,
+        moduleId: 2,
+        title: 'Request Body (Cuerpo de la Petición)',
+        duration: '6 min',
+        method: 'POST',
+        summary: 'Envía cargas útiles (payloads) estructuradas en peticiones POST, PUT y PATCH.',
+        sections: [
+          {
+            heading: 'Tipos de Body disponibles en Postman',
+            body: 'Al seleccionar la pestaña Body, encontrarás múltiples formatos según lo que espere el servidor: none (sin cuerpo), form-data (ideal para subir archivos e imágenes junto con campos de texto), x-www-form-urlencoded (formularios web tradicionales) y raw (texto plano donde seleccionamos JSON en el menú desplegable).'
+          },
+          {
+            heading: 'Validación visual de JSON',
+            body: 'Cuando eliges raw + JSON, Postman activa un editor inteligente que resalta la sintaxis y marca con un subrayado rojo cualquier coma extra o comilla mal cerrada antes de que envíes la petición.'
+          }
+        ],
+        code: {
+          language: 'json',
+          title: 'Ejemplo de Body raw (JSON) correctamente formateado',
+          content: `{
+  "producto": "Teclado Mecánico RGB",
+  "precio": 89.99,
+  "stock": 25,
+  "etiquetas": ["perifericos", "gaming", "oficina"]
+}`
+        }
+      },
+      {
+        id: 12,
+        moduleId: 2,
+        title: 'Autenticación y Autorización',
+        duration: '5 min',
+        method: 'GET',
+        summary: 'Protege y consume APIs privadas configurando Bearer Tokens, API Keys y Basic Auth.',
+        sections: [
+          {
+            heading: 'La pestaña Authorization',
+            body: 'En lugar de construir manualmente encabezados complejos de seguridad, Postman ofrece una pestaña dedicada llamada Authorization. Al elegir un tipo de autenticación, Postman inyecta automáticamente el encabezado o parámetro requerido.'
+          },
+          {
+            heading: 'Esquemas más utilizados',
+            body: 'Bearer Token: es el estándar en APIs modernas con JWT (JSON Web Tokens); solo pegas el token y Postman añade "Authorization: Bearer <token>". API Key: permite enviar una llave secreta ya sea en los Headers o como Query Param. Basic Auth: codifica usuario y contraseña en Base64.'
+          }
+        ],
+        keyTakeaways: [
+          'Puedes configurar la autenticación a nivel de Carpeta o Colección y dejar las peticiones individuales en "Inherit auth from parent" para no repetir el token en cada request.'
+        ]
+      },
+      {
+        id: 13,
+        moduleId: 2,
+        title: 'Respuestas y Códigos de Estado HTTP',
+        duration: '6 min',
+        method: 'GET',
+        summary: 'Interpreta correctamente si una petición fue exitosa o dónde ocurrió el error según su código numérico.',
+        sections: [
+          {
+            heading: 'Las 4 familias de códigos de estado',
+            body: 'Cada respuesta del servidor incluye un código numérico de 3 dígitos agrupado por su primer número. Entenderlos te permite diagnosticar fallos en segundos.'
+          }
+        ],
+        table: {
+          headers: ['Rango', 'Significado', 'Códigos Frecuentes en Postman'],
+          rows: [
+            ['2xx (Éxito)', 'La petición fue recibida y procesada correctamente.', '200 OK, 201 Created, 204 No Content'],
+            ['3xx (Redirección)', 'El recurso se movió a otra ubicación.', '301 Moved Permanently, 304 Not Modified'],
+            ['4xx (Error Cliente)', 'Hay un error en la petición enviada desde Postman.', '400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found'],
+            ['5xx (Error Servidor)', 'El servidor falló al procesar una petición válida.', '500 Internal Server Error, 502 Bad Gateway, 503 Service Unavailable']
+          ]
+        }
+      },
+
+      // MÓDULO 3: VARIABLES, ENTORNOS Y SCRIPTING (Páginas 14 a 18)
+      {
+        id: 14,
+        moduleId: 3,
+        title: 'Variables en Postman y Jerarquía de Alcances',
+        duration: '6 min',
+        method: null,
+        summary: 'Evita repetir URLs y tokens una y otra vez utilizando variables dinámicas con doble llave.',
+        sections: [
+          {
+            heading: 'Sintaxis de doble llave {{variable}}',
+            body: 'Una variable es un símbolo que almacena un valor reutilizable. En Postman se invocan encerrando su nombre entre dobles llaves, por ejemplo: {{base_url}}/usuarios. Al pasar el cursor sobre ella, Postman muestra su valor actual y su alcance.'
+          },
+          {
+            heading: 'Jerarquía de Scopes (de menor a mayor prioridad)',
+            body: 'Si defines una variable con el mismo nombre en varios lugares, Postman aplica la de mayor especificidad: 1) Global (disponible en todo el workspace) -> 2) Collection (solo dentro de esa colección) -> 3) Environment (según el entorno activo) -> 4) Data (archivos CSV/JSON externos) -> 5) Local (temporal durante la ejecución de un script).'
+          }
+        ],
+        code: {
+          language: 'text',
+          title: 'Uso de variables en URL y Headers',
+          content: `URL:     {{base_url}}/api/{{api_version}}/perfil
+Header:  Authorization: Bearer {{auth_token}}`
+        }
+      },
+      {
+        id: 15,
+        moduleId: 3,
+        title: 'Gestión de Entornos (Environments)',
+        duration: '5 min',
+        method: null,
+        summary: 'Alterna con un solo clic entre Desarrollo Local, QA y Producción sin modificar tus peticiones.',
+        sections: [
+          {
+            heading: '¿Por qué usar Environments?',
+            body: 'Durante el desarrollo de software, una misma API vive en distintos servidores: tu máquina local (localhost), un servidor de pruebas (staging/qa) y el servidor real de los clientes (producción). Crear un Environment por cada etapa te permite cambiar todas las URLs y credenciales simultáneamente desde el selector superior derecho.'
+          },
+          {
+            heading: 'Initial Value vs. Current Value',
+            body: 'Initial Value se sincroniza con la nube de Postman y se comparte con tu equipo. Current Value es local en tu computadora y nunca se sube a la nube: úsalo siempre para contraseñas o tokens privados.'
+          }
+        ],
+        table: {
+          headers: ['Variable', 'Entorno: Desarrollo', 'Entorno: QA', 'Entorno: Producción'],
+          rows: [
+            ['base_url', 'http://localhost:3000', 'https://qa-api.empresa.com', 'https://api.empresa.com'],
+            ['timeout_ms', '5000', '2000', '800']
+          ]
+        }
+      },
+      {
+        id: 16,
+        moduleId: 3,
+        title: 'Pre-request Scripts con JavaScript',
+        duration: '6 min',
+        method: 'POST',
+        summary: 'Ejecuta lógica JavaScript milisegundos antes de que Postman envíe la petición al servidor.',
+        sections: [
+          {
+            heading: 'Preparación dinámica de datos',
+            body: 'En la pestaña Scripts > Pre-request puedes escribir código JavaScript utilizando el objeto global pm. Esto es sumamente útil para generar marcas de tiempo actuales, crear correos electrónicos aleatorios para pruebas de registro o calcular firmas criptográficas.'
+          }
+        ],
+        code: {
+          language: 'javascript',
+          title: 'Ejemplo de Pre-request Script para generar datos dinámicos',
+          content: `// Generar un correo electrónico único antes de enviar un POST
+const numeroAleatorio = Math.floor(Math.random() * 10000);
+const emailDinamico = \`alumno_\${numeroAleatorio}@prueba.com\`;
+
+// Guardarlo como variable de entorno para usarlo en el Body como {{email_test}}
+pm.environment.set("email_test", emailDinamico);
+console.log("Email generado:", emailDinamico);`
+        }
+      },
+      {
+        id: 17,
+        moduleId: 3,
+        title: 'Tests y Aserciones (Post-response Scripts)',
+        duration: '7 min',
+        method: 'GET',
+        summary: 'Automatiza la verificación de tus APIs utilizando pm.test() y la librería Chai.js.',
+        sections: [
+          {
+            heading: 'Validación automática tras recibir respuesta',
+            body: 'En la pestaña Scripts > Post-response (anteriormente llamada Tests), escribes pruebas que se ejecutan inmediatamente después de recibir la respuesta del servidor. Los resultados aparecen en la pestaña "Test Results" con etiquetas verdes (PASS) o rojas (FAIL).'
+          }
+        ],
+        code: {
+          language: 'javascript',
+          title: 'Aserciones esenciales con pm.test y pm.expect',
+          content: `// 1. Verificar que el código de estado sea 200 OK
+pm.test("El estado de respuesta es 200 OK", function () {
+    pm.response.to.have.status(200);
+});
+
+// 2. Verificar que el tiempo de respuesta sea rápido
+pm.test("Tiempo de respuesta menor a 500ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(500);
+});
+
+// 3. Validar la estructura del JSON recibido
+pm.test("La respuesta contiene un ID numérico", function () {
+    const jsonData = pm.response.json();
+    pm.expect(jsonData).to.have.property("id");
+    pm.expect(jsonData.id).to.be.a("number");
+});`
+        }
+      },
+      {
+        id: 18,
+        moduleId: 3,
+        title: 'Collection Runner: Ejecución Automatizada',
+        duration: '5 min',
+        method: null,
+        summary: 'Ejecuta decenas o cientos de peticiones en secuencia con un clic y genera reportes de calidad.',
+        sections: [
+          {
+            heading: '¿Qué hace el Collection Runner?',
+            body: 'En lugar de ejecutar tus peticiones una por una manualmente, el botón "Run" en una colección abre el Collection Runner. Permite ejecutar toda la suite de pruebas en orden, configurar múltiples iteraciones, añadir retrasos (delays) entre peticiones e incluso alimentar pruebas con archivos CSV o JSON.'
+          },
+          {
+            heading: 'Flujos encadenados (Chaining Requests)',
+            body: 'Combinando Post-response scripts con el Runner, puedes hacer que la Petición 1 (Login) guarde un token en una variable, la Petición 2 (Crear Producto) use ese token y guarde el ID creado, y la Petición 3 (Eliminar Producto) borre exactamente ese ID.'
+          }
+        ]
+      },
+
+      // MÓDULO 4: EJEMPLO PRÁCTICO PASO A PASO (Páginas 19 a 23)
+      {
+        id: 19,
+        moduleId: 4,
+        title: 'Paso 1: Crear Workspace y la Colección',
+        duration: '4 min',
+        method: null,
+        isTutorialStep: true,
+        stepNumber: 1,
+        summary: 'Comenzamos nuestro laboratorio guiado preparando la estructura limpia de nuestro proyecto en Postman.',
+        sections: [
+          {
+            heading: 'Objetivo del Paso 1',
+            body: 'Vamos a interactuar con JSONPlaceholder (https://jsonplaceholder.typicode.com), una API REST pública y gratuita diseñada específicamente para pruebas y prototipado. Primero crearemos el contenedor donde guardaremos todas nuestras peticiones.'
+          },
+          {
+            heading: 'Instrucciones exactas en tu Postman',
+            body: '1. Abre Postman (Desktop o Web) e inicia sesión.\n2. En la barra superior izquierda haz clic en "Workspaces" -> "Create Workspace".\n3. Elige la plantilla "Blank workspace", nómbralo "Laboratorio Postman" y selecciona visibilidad "Personal".\n4. En el panel izquierdo (Collections), haz clic en el botón "+" (Create new collection).\n5. Cambia el nombre de la nueva colección a: Curso API REST.'
+          }
+        ],
+        keyTakeaways: [
+          'Verifica que en la barra lateral izquierda aparezca tu colección vacía llamada "Curso API REST" antes de pasar al Paso 2.'
+        ]
+      },
+      {
+        id: 20,
+        moduleId: 4,
+        title: 'Paso 2: Configurar el Entorno "Lab Pruebas"',
+        duration: '4 min',
+        method: null,
+        isTutorialStep: true,
+        stepNumber: 2,
+        summary: 'Definimos la variable base_url para no escribir el dominio manualmente en cada petición.',
+        sections: [
+          {
+            heading: 'Instrucciones exactas en tu Postman',
+            body: '1. En la barra lateral izquierda, haz clic en el ícono "Environments" (justo debajo de Collections).\n2. Haz clic en el botón "+" para crear un nuevo entorno y nómbralo: Lab Pruebas.\n3. En la tabla de variables, crea una fila con los siguientes datos:\n   - Variable: base_url\n   - Type: default\n   - Initial Value: https://jsonplaceholder.typicode.com\n   - Current Value: https://jsonplaceholder.typicode.com\n4. Presiona Ctrl + S (o Cmd + S en Mac) para guardar el entorno.\n5. ¡MUY IMPORTANTE! En la esquina superior derecha de Postman, abre el menú desplegable que dice "No Environment" y selecciona "Lab Pruebas".'
+          }
+        ],
+        code: {
+          language: 'json',
+          title: 'Resumen de configuración del Environment "Lab Pruebas"',
+          content: `{
+  "name": "Lab Pruebas",
+  "values": [
+    {
+      "key": "base_url",
+      "value": "https://jsonplaceholder.typicode.com",
+      "enabled": true
+    }
+  ]
+}`
+        }
+      },
+      {
+        id: 21,
+        moduleId: 4,
+        title: 'Paso 3: Ejecutar Primera Petición GET',
+        duration: '5 min',
+        method: 'GET',
+        isTutorialStep: true,
+        stepNumber: 3,
+        summary: 'Consultamos el listado de usuarios del servidor y analizamos la estructura JSON recibida.',
+        sections: [
+          {
+            heading: 'Instrucciones exactas en tu Postman',
+            body: '1. Pasa el cursor sobre tu colección "Curso API REST", haz clic en los tres puntos (...) y selecciona "Add request".\n2. Nombra la petición como: Obtener Usuarios.\n3. Asegúrate de que el selector de método HTTP a la izquierda esté en GET.\n4. En la barra de URL escribe exactamente: {{base_url}}/users\n5. Haz clic en el botón azul "Send".'
+          },
+          {
+            heading: '¿Qué debes observar en el visor inferior?',
+            body: 'En la parte inferior derecha verás el badge verde "200 OK", un tiempo de respuesta aproximado de 100-400 ms y un arreglo JSON con 10 objetos de usuario (Leanne Graham, Ervin Howell, etc.), cada uno con id, name, username, email y address.'
+          }
+        ],
+        code: {
+          language: 'json',
+          title: 'Fragmento de respuesta esperada (200 OK)',
+          content: `[
+  {
+    "id": 1,
+    "name": "Leanne Graham",
+    "username": "Bret",
+    "email": "Sincere@april.biz",
+    "phone": "1-770-736-8031 x56442"
+  }
+]`
+        }
+      },
+      {
+        id: 22,
+        moduleId: 4,
+        title: 'Paso 4: Crear un Recurso con POST',
+        duration: '6 min',
+        method: 'POST',
+        isTutorialStep: true,
+        stepNumber: 4,
+        summary: 'Enviamos un payload JSON al servidor para crear una nueva publicación y verificamos el código 201 Created.',
+        sections: [
+          {
+            heading: 'Instrucciones exactas en tu Postman',
+            body: '1. Agrega una nueva petición dentro de "Curso API REST" llamada: Crear Publicación.\n2. Cambia el método HTTP de GET a POST.\n3. En la barra de URL escribe: {{base_url}}/posts\n4. Haz clic en la pestaña "Body" (debajo de la barra de URL).\n5. Selecciona el botón de opción "raw" y en el menú desplegable azul de la derecha elige "JSON".\n6. Pega el bloque JSON que se muestra abajo y presiona "Send".'
+          },
+          {
+            heading: 'Resultado esperado',
+            body: 'El servidor responderá con el código "201 Created", confirmando que el recurso fue creado con éxito, y te devolverá tus mismos datos acompañados del nuevo identificador asignado ("id": 101).'
+          }
+        ],
+        code: {
+          language: 'json',
+          title: 'Body JSON para enviar en POST {{base_url}}/posts',
+          content: `{
+  "title": "Aprendiendo Postman desde cero",
+  "body": "Esta es mi primera petición POST enviando un JSON estructurado.",
+  "userId": 1
+}`
+        }
+      },
+      {
+        id: 23,
+        moduleId: 4,
+        title: 'Paso 5: Automatizar Pruebas con Scripts',
+        duration: '6 min',
+        method: 'POST',
+        isTutorialStep: true,
+        stepNumber: 5,
+        summary: 'Añadimos aserciones en JavaScript a nuestra petición POST para validar automáticamente la respuesta.',
+        sections: [
+          {
+            heading: 'Instrucciones exactas en tu Postman',
+            body: '1. Permanece en tu petición "Crear Publicación" del paso anterior.\n2. Haz clic en la pestaña "Scripts" (debajo de la barra de URL) y asegúrate de seleccionar la sub-pestaña "Post-response".\n3. Copia el código JavaScript de abajo y pégalo en el editor.\n4. Presiona "Send" nuevamente.\n5. En el panel inferior, haz clic en la pestaña "Test Results" y verifica que aparezca "PASS (2/2)" en verde.'
+          }
+        ],
+        code: {
+          language: 'javascript',
+          title: 'Script de validación para Scripts > Post-response',
+          content: `// Validar que el servidor responda con código 201 Created
+pm.test("Status code es 201 Created", function () {
+    pm.response.to.have.status(201);
+});
+
+// Validar que el JSON de respuesta incluya el campo 'id' y coincida el userId
+pm.test("El recurso creado devuelve un ID válido", function () {
+    const respuesta = pm.response.json();
+    pm.expect(respuesta).to.have.property("id");
+    pm.expect(respuesta.userId).to.eql(1);
+});`
+        }
+      },
+
+      // MÓDULO 5: EJERCICIO FINAL Y CERTIFICACIÓN (Páginas 24 a 25)
+      {
+        id: 24,
+        moduleId: 5,
+        title: 'Ejercicio Práctico Final (Laboratorio)',
+        duration: '15 min',
+        method: 'PATCH',
+        isExercisePage: true,
+        summary: 'Pon a prueba todo lo aprendido resolviendo este reto práctico directamente en tu aplicación de Postman.',
+        sections: [
+          {
+            heading: 'Escenario del Reto',
+            body: 'Eres el QA Engineer encargado de validar el módulo de Gestión de Tareas (Todos) de una aplicación web. Utilizando el mismo entorno "Lab Pruebas" ({{base_url}} = https://jsonplaceholder.typicode.com), deberás construir, ejecutar y validar un flujo completo CRUD en tu colección "Curso API REST".'
+          }
+        ]
+      },
+      {
+        id: 25,
+        moduleId: 5,
+        title: 'Buenas Prácticas y Certificado Final',
+        duration: '5 min',
+        method: null,
+        isCertificatePage: true,
+        summary: 'Repasa el decálogo profesional de Postman y genera tu constancia de finalización del curso.',
+        sections: [
+          {
+            heading: 'Decálogo de Buenas Prácticas en Postman',
+            body: '1. Nunca escribas URLs fijas: usa siempre {{base_url}} y entornos separados.\n2. Nunca subas tokens o contraseñas reales en "Initial Value"; usa "Current Value".\n3. Organiza tus colecciones por carpetas funcionales y nombra cada petición con verbos claros.\n4. Añade descripciones en Markdown a tus colecciones para generar documentación automática.\n5. Incluye al menos 2 aserciones básicas (código HTTP y esquema de respuesta) en cada endpoint crítico.'
+          }
+        ]
+      }
+    ];
+
+    const LAB_TASKS = [
+      {
+        id: 't1',
+        title: '1. Crear la carpeta "Evaluación Final"',
+        desc: 'Dentro de tu colección "Curso API REST", crea una nueva subcarpeta llamada exactamente "Evaluación Final".',
+        method: null
+      },
+      {
+        id: 't2',
+        title: '2. Consultar tareas filtradas por usuario (GET)',
+        desc: 'Crea una petición GET llamada "Listar Tareas Usuario 1" apuntando a {{base_url}}/todos?userId=1 usando Query Params. Ejecútala y confirma el código 200 OK.',
+        method: 'GET'
+      },
+      {
+        id: 't3',
+        title: '3. Crear una nueva tarea (POST)',
+        desc: 'Crea una petición POST llamada "Crear Nueva Tarea" hacia {{base_url}}/todos enviando en Body > raw > JSON: title ("Dominar Postman"), userId (1) y completed (false). Verifica el estado 201 Created.',
+        method: 'POST'
+      },
+      {
+        id: 't4',
+        title: '4. Actualizar estado de la tarea (PATCH)',
+        desc: 'Crea una petición PATCH llamada "Completar Tarea" hacia {{base_url}}/todos/1 enviando en Body > raw > JSON únicamente el campo {"completed": true}. Verifica el estado 200 OK.',
+        method: 'PATCH'
+      },
+      {
+        id: 't5',
+        title: '5. Escribir 2 aserciones automatizadas en JavaScript',
+        desc: 'En la pestaña Scripts > Post-response de tu petición POST, escribe 2 tests usando pm.test(): uno que valide el código HTTP 201 y otro que valide que el tiempo de respuesta sea menor a 800ms.',
+        method: 'POST'
+      }
+    ];
+
+    // =========================================================================
+    // 2. ESTADO DE LA APLICACIÓN CON PERSISTENCIA EN LOCALSTORAGE
+    // =========================================================================
+    const state = {
+      currentPage: (() => {
+        try {
+          const val = Number(localStorage.getItem('postman_web_current_page'));
+          return val >= 1 && val <= 25 ? val : 1;
+        } catch {
+          return 1;
+        }
+      })(),
+      completedPages: (() => {
+        try {
+          const val = localStorage.getItem('postman_web_completed_pages');
+          return val ? JSON.parse(val) : [];
+        } catch {
+          return [];
+        }
+      })(),
+      labTasks: (() => {
+        try {
+          const val = localStorage.getItem('postman_web_lab_tasks');
+          return val ? JSON.parse(val) : {};
+        } catch {
+          return {};
+        }
+      })(),
+      studentName: (() => {
+        try {
+          return localStorage.getItem('postman_web_student_name') || '';
+        } catch {
+          return '';
+        }
+      })(),
+      expandedModules: [1, 2, 3, 4, 5],
+      searchQuery: '',
+      showLabSolution: false,
+      mobileMenuOpen: false
+    };
+
+    function saveState() {
+      try {
+        localStorage.setItem('postman_web_current_page', String(state.currentPage));
+        localStorage.setItem('postman_web_completed_pages', JSON.stringify(state.completedPages));
+        localStorage.setItem('postman_web_lab_tasks', JSON.stringify(state.labTasks));
+        localStorage.setItem('postman_web_student_name', state.studentName);
+      } catch (e) {
+        console.warn('No se pudo guardar en localStorage:', e);
+      }
+    }
+
+    // =========================================================================
+    // 3. FUNCIONES AUXILIARES DE RENDERIZADO HTML
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderHttpBadge(method) {
+      if (!method) return '';
+      const styles = {
+        GET: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        POST: 'bg-amber-100 text-amber-800 border-amber-300',
+        PUT: 'bg-blue-100 text-blue-800 border-blue-300',
+        PATCH: 'bg-purple-100 text-purple-800 border-purple-300',
+        DELETE: 'bg-rose-100 text-rose-800 border-rose-300'
+      };
+      const cls = styles[method] || 'bg-gray-100 text-gray-800 border-gray-300';
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-mono font-bold border tracking-wider ${cls}">${method}</span>`;
+    }
+
+    function renderCodeBlock(title, language, content, blockId) {
+      const displayTitle = escapeHtml(title || (language ? language.toUpperCase() : 'CÓDIGO'));
+      const escapedContent = escapeHtml(content);
+      return `
+        <div class="my-5 rounded-xl overflow-hidden border border-gray-800 bg-[#1E1E1E] shadow-sm">
+          <div class="flex items-center justify-between px-4 py-2.5 bg-[#252526] border-b border-gray-700">
+            <div class="flex items-center gap-2">
+              <i data-lucide="terminal" class="w-4 h-4 text-[#FF6C37]"></i>
+              <span class="text-xs font-medium text-gray-200">${displayTitle}</span>
+            </div>
+            <button
+              type="button"
+              data-copy-target="${blockId}"
+              class="copy-code-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-gray-700/70 hover:bg-gray-600 text-gray-200 transition-colors"
+            >
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              <span>Copiar</span>
+            </button>
+          </div>
+          <pre id="${blockId}" class="p-4 text-sm font-mono text-gray-100 overflow-x-auto leading-relaxed"><code>${escapedContent}</code></pre>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 4. RENDERIZADO DEL SIDEBAR Y BARRA DE PROGRESO
+    // =========================================================================
+    function renderSidebar() {
+      const percent = Math.round((state.completedPages.length / LESSONS.length) * 100);
+      document.getElementById('progress-percent').textContent = `${percent}%`;
+      document.getElementById('progress-bar').style.width = `${percent}%`;
+      document.getElementById('progress-text').textContent = `${state.completedPages.length} de 25 páginas completadas`;
+      document.getElementById('mobile-page-indicator').textContent = `Lección ${state.currentPage} de 25`;
+
+      const nav = document.getElementById('sidebar-nav');
+      const query = state.searchQuery.trim().toLowerCase();
+
+      if (query) {
+        const filtered = LESSONS.filter(
+          (l) =>
+            l.title.toLowerCase().includes(query) ||
+            l.summary.toLowerCase().includes(query) ||
+            (l.method && l.method.toLowerCase().includes(query)) ||
+            String(l.id) === query
+        );
+
+        if (filtered.length === 0) {
+          nav.innerHTML = `<p class="text-xs text-gray-500 px-3 py-6 text-center">No se encontraron lecciones para "${escapeHtml(state.searchQuery)}"</p>`;
+        } else {
+          nav.innerHTML = `
+            <div class="space-y-1">
+              <p class="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-gray-400">
+                Resultados (${filtered.length})
+              </p>
+              ${filtered
+                .map((lesson) => {
+                  const active = lesson.id === state.currentPage;
+                  const done = state.completedPages.includes(lesson.id);
+                  return `
+                    <button
+                      type="button"
+                      onclick="selectPage(${lesson.id})"
+                      class="w-full text-left px-3 py-2 rounded-lg text-xs flex items-center gap-2.5 transition-colors ${
+                        active
+                          ? 'bg-[#FF6C37] text-white font-semibold shadow-sm'
+                          : 'text-gray-700 hover:bg-gray-100'
+                      }"
+                    >
+                      ${
+                        done
+                          ? `<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-emerald-500'}"></i>`
+                          : `<span class="w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 ${
+                              active ? 'bg-white/25 text-white' : 'bg-gray-200 text-gray-600'
+                            }">${lesson.id}</span>`
+                      }
+                      <span class="truncate flex-1">${escapeHtml(lesson.title)}</span>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+          `;
+        }
+      } else {
+        nav.innerHTML = MODULES.map((mod) => {
+          const isExpanded = state.expandedModules.includes(mod.id);
+          const modLessons = LESSONS.filter((l) => l.moduleId === mod.id);
+
+          return `
+            <div class="rounded-xl overflow-hidden">
+              <button
+                type="button"
+                onclick="toggleModule(${mod.id})"
+                class="w-full px-2.5 py-2 flex items-center justify-between text-left text-xs font-bold text-gray-700 hover:bg-gray-100 rounded-lg transition-colors"
+              >
+                <span class="truncate pr-2">${escapeHtml(mod.title)}</span>
+                <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400 shrink-0 transition-transform ${
+                  isExpanded ? 'rotate-180' : ''
+                }"></i>
+              </button>
+              ${
+                isExpanded
+                  ? `<div class="mt-1 space-y-1 pl-1">
+                      ${modLessons
+                        .map((lesson) => {
+                          const active = lesson.id === state.currentPage;
+                          const done = state.completedPages.includes(lesson.id);
+                          return `
+                            <button
+                              type="button"
+                              onclick="selectPage(${lesson.id})"
+                              class="w-full text-left px-2.5 py-2 rounded-lg text-xs flex items-center gap-2.5 transition-all ${
+                                active
+                                  ? 'bg-[#FF6C37] text-white font-semibold shadow-sm'
+                                  : 'text-gray-600 hover:bg-gray-100 hover:text-[#1C272B]'
+                              }"
+                            >
+                              ${
+                                done
+                                  ? `<i data-lucide="check-circle-2" class="w-4 h-4 shrink-0 ${active ? 'text-white' : 'text-emerald-500'}"></i>`
+                                  : `<span class="w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center shrink-0 ${
+                                      active ? 'bg-white/25 text-white' : 'bg-gray-200/80 text-gray-600'
+                                    }">${lesson.id}</span>`
+                              }
+                              <span class="truncate flex-1">${escapeHtml(lesson.title)}</span>
+                            </button>
+                          `;
+                        })
+                        .join('')}
+                    </div>`
+                  : ''
+              }
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // =========================================================================
+    // 5. RENDERIZADO ESPECIAL PÁGINA 24 (EJERCICIO PRÁCTICO) Y PÁGINA 25 (DIPLOMA)
+    // =========================================================================
+    function renderExerciseSection() {
+      const completedCount = Object.values(state.labTasks).filter(Boolean).length;
+
+      const tasksHtml = LAB_TASKS.map((task) => {
+        const isChecked = !!state.labTasks[task.id];
+        return `
+          <div
+            onclick="toggleLabTask('${task.id}')"
+            class="p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3.5 ${
+              isChecked
+                ? 'bg-emerald-50/60 border-emerald-200'
+                : 'bg-gray-50/70 hover:bg-gray-100/70 border-gray-200'
+            }"
+          >
+            <div class="mt-0.5 shrink-0">
+              ${
+                isChecked
+                  ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600"></i>'
+                  : '<i data-lucide="circle" class="w-5 h-5 text-gray-400"></i>'
+              }
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-semibold text-sm ${
+                  isChecked ? 'line-through text-gray-500' : 'text-[#1C272B]'
+                }">${escapeHtml(task.title)}</span>
+                ${renderHttpBadge(task.method)}
+              </div>
+              <p class="text-sm text-gray-600 mt-1 leading-relaxed">${escapeHtml(task.desc)}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const solutionCode1 = `{
+  "title": "Dominar Postman",
+  "userId": 1,
+  "completed": false
+}`;
+      const solutionCode2 = `{
+  "completed": true
+}`;
+      const solutionCode3 = `pm.test("Código de estado es 201 Created", function () {
+    pm.response.to.have.status(201);
+});
+
+pm.test("Tiempo de respuesta menor a 800ms", function () {
+    pm.expect(pm.response.responseTime).to.be.below(800);
+});`;
+
+      return `
+        <div class="space-y-6 mt-6">
+          <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-gray-100">
+              <div>
+                <h3 class="text-lg font-bold text-[#1C272B] flex items-center gap-2">
+                  <i data-lucide="check-circle-2" class="w-5 h-5 text-[#FF6C37]"></i>
+                  Checklist de Autoevaluación del Alumno
+                </h3>
+                <p class="text-sm text-gray-500">Marca cada requisito a medida que lo completes en tu ventana de Postman.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-[#FF6C37] border border-orange-200">
+                ${completedCount} de ${LAB_TASKS.length} pasos completados
+              </span>
+            </div>
+            <div class="space-y-3">${tasksHtml}</div>
+          </div>
+
+          <!-- Acordeón de Pistas y Solución -->
+          <div class="border border-amber-200 rounded-xl overflow-hidden bg-amber-50/40">
+            <button
+              type="button"
+              onclick="toggleLabSolution()"
+              class="w-full px-5 py-4 flex items-center justify-between text-left font-semibold text-[#1C272B] hover:bg-amber-50 transition-colors"
+            >
+              <span class="flex items-center gap-2 text-sm sm:text-base">
+                <i data-lucide="lightbulb" class="w-5 h-5 text-amber-500 shrink-0"></i>
+                ${
+                  state.showLabSolution
+                    ? 'Ocultar Pistas y Solución Esperada'
+                    : 'Ver Pistas y Solución Esperada (Inténtalo primero antes de abrir)'
+                }
+              </span>
+              <i data-lucide="chevron-down" class="w-5 h-5 text-gray-500 transition-transform duration-200 ${
+                state.showLabSolution ? 'rotate-180' : ''
+              }"></i>
+            </button>
+
+            ${
+              state.showLabSolution
+                ? `<div class="p-5 border-t border-amber-200 bg-white space-y-4">
+                    <p class="text-sm text-gray-700">
+                      Compara tus peticiones con estos payloads y scripts de referencia para validar tu solución:
+                    </p>
+                    ${renderCodeBlock('Requisito 3: Body JSON para POST {{base_url}}/todos', 'json', solutionCode1, 'sol-code-1')}
+                    ${renderCodeBlock('Requisito 4: Body JSON para PATCH {{base_url}}/todos/1', 'json', solutionCode2, 'sol-code-2')}
+                    ${renderCodeBlock('Requisito 5: Script JavaScript en Post-response (Petición POST)', 'javascript', solutionCode3, 'sol-code-3')}
+                  </div>`
+                : ''
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCertificateSection() {
+      const today = new Date().toLocaleDateString('es-ES', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      const percent = Math.round((state.completedPages.length / LESSONS.length) * 100);
+      const displayStudentName = state.studentName.trim() || 'Tu Nombre Completo Aquí';
+
+      return `
+        <div class="mt-6 space-y-6">
+          <div class="bg-white border border-gray-200 rounded-xl p-5 shadow-sm">
+            <h3 class="text-lg font-bold text-[#1C272B] flex items-center gap-2 mb-2">
+              <i data-lucide="award" class="w-5 h-5 text-[#FF6C37]"></i>
+              Generador de Constancia de Finalización
+            </h3>
+            <p class="text-sm text-gray-600 mb-4">
+              Ingresa tu nombre completo tal como deseas que aparezca en tu diploma del curso. Has completado
+              <strong class="text-[#1C272B]">${state.completedPages.length} de ${LESSONS.length}</strong> lecciones.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <input
+                type="text"
+                id="certificate-name-input"
+                value="${escapeHtml(state.studentName)}"
+                oninput="updateStudentName(this.value)"
+                placeholder="Ej. María Fernanda González"
+                class="flex-1 px-4 py-2.5 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#FF6C37] focus:border-transparent"
+              />
+              <button
+                type="button"
+                onclick="window.print()"
+                class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#FF6C37] hover:bg-[#e55a27] text-white font-semibold text-sm transition-colors shadow-sm"
+              >
+                <i data-lucide="printer" class="w-4 h-4"></i>
+                Imprimir / Guardar PDF
+              </button>
+            </div>
+          </div>
+
+          <!-- Diploma Imprimible -->
+          <div id="certificate-printable" class="relative bg-white border-4 border-double border-[#FF6C37]/60 rounded-2xl p-8 sm:p-12 text-center shadow-md overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#FF6C37] via-amber-500 to-[#1C272B]"></div>
+
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-orange-50 text-[#FF6C37] mb-4 border border-orange-200">
+              <i data-lucide="award" class="w-8 h-8"></i>
+            </div>
+
+            <p class="text-xs uppercase tracking-[0.25em] font-bold text-[#FF6C37] mb-2">
+              Constancia de Aprovechamiento Académico
+            </p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#1C272B] mb-4">
+              Especialización Práctica en Postman y Pruebas de APIs REST
+            </h2>
+            <p class="text-sm text-gray-500 mb-4">Se otorga el presente reconocimiento a:</p>
+
+            <div class="my-4 py-2 border-b-2 border-gray-200 max-w-lg mx-auto">
+              <p id="certificate-preview-name" class="text-2xl sm:text-3xl font-serif italic font-bold text-[#1C272B]">
+                ${escapeHtml(displayStudentName)}
+              </p>
+            </div>
+
+            <p class="text-sm text-gray-600 max-w-xl mx-auto leading-relaxed mt-4">
+              Por haber completado satisfactoriamente el programa teórico-práctico de 25 módulos sobre arquitectura HTTP,
+              diseño de colecciones, gestión de entornos, automatización con JavaScript y validación de servicios RESTful.
+            </p>
+
+            <div class="mt-8 pt-6 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500 max-w-xl mx-auto">
+              <div>
+                <p class="font-semibold text-[#1C272B]">Fecha de emisión</p>
+                <p>${today}</p>
+              </div>
+              <div class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200">
+                Progreso verificado: ${percent}%
+              </div>
+              <div>
+                <p class="font-semibold text-[#1C272B]">Academia API & QA</p>
+                <p>Programa Certificado</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. RENDERIZADO DE LA LECCIÓN ACTUAL Y NAVEGACIÓN INFERIOR
+    // =========================================================================
+    function renderMainContent() {
+      const lesson = LESSONS.find((l) => l.id === state.currentPage) || LESSONS[0];
+      const mod = MODULES.find((m) => m.id === lesson.moduleId);
+      const isCompleted = state.completedPages.includes(lesson.id);
+
+      document.getElementById('lesson-badge-number').textContent = `Página ${lesson.id} de 25`;
+      document.getElementById('lesson-module-name').textContent = mod ? mod.title : '';
+      document.getElementById('lesson-http-badge').innerHTML = renderHttpBadge(lesson.method);
+      document.getElementById('lesson-duration').textContent = `Lectura: ${lesson.duration}`;
+
+      let html = '';
+
+      if (lesson.isTutorialStep) {
+        html += `
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold mb-3">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Tutorial Práctico Guiado • Paso ${lesson.stepNumber} de 5
+          </div>
+        `;
+      }
+
+      html += `
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-[#1C272B] tracking-tight mb-3">
+          ${escapeHtml(lesson.title)}
+        </h1>
+        <p class="text-base text-gray-600 leading-relaxed pb-6 mb-6 border-b border-gray-100">
+          ${escapeHtml(lesson.summary)}
+        </p>
+      `;
+
+      if (lesson.sections && lesson.sections.length) {
+        html += `<div class="space-y-6">`;
+        lesson.sections.forEach((sec) => {
+          html += `
+            <section class="space-y-2">
+              <h2 class="text-lg font-bold text-[#1C272B] flex items-center gap-2">
+                <span class="w-1.5 h-5 rounded-full bg-[#FF6C37] inline-block shrink-0"></span>
+                ${escapeHtml(sec.heading)}
+              </h2>
+              <div class="text-sm sm:text-[15px] text-gray-700 leading-relaxed whitespace-pre-line">${escapeHtml(sec.body)}</div>
+            </section>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      if (lesson.table) {
+        html += `
+          <div class="my-6 overflow-x-auto rounded-xl border border-gray-200">
+            <table class="w-full text-left border-collapse text-sm">
+              <thead>
+                <tr class="bg-gray-50 border-b border-gray-200">
+                  ${lesson.table.headers
+                    .map((h) => `<th class="px-4 py-3 font-bold text-[#1C272B]">${escapeHtml(h)}</th>`)
+                    .join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-gray-200">
+                ${lesson.table.rows
+                  .map(
+                    (row) => `
+                    <tr class="hover:bg-gray-50/70">
+                      ${row
+                        .map(
+                          (cell, cIdx) => `
+                          <td class="px-4 py-3 ${
+                            cIdx === 0 ? 'font-mono font-semibold text-[#FF6C37]' : 'text-gray-700'
+                          }">${escapeHtml(cell)}</td>`
+                        )
+                        .join('')}
+                    </tr>`
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      if (lesson.code) {
+        html += renderCodeBlock(lesson.code.title, lesson.code.language, lesson.code.content, `lesson-code-${lesson.id}`);
+      }
+
+      if (lesson.keyTakeaways && lesson.keyTakeaways.length) {
+        html += `
+          <div class="mt-6 p-4 sm:p-5 rounded-xl bg-orange-50/60 border border-orange-200/80">
+            <h3 class="text-sm font-bold text-[#1C272B] flex items-center gap-2 mb-2.5">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#FF6C37]"></i>
+              Puntos Clave para Recordar
+            </h3>
+            <ul class="space-y-2">
+              ${lesson.keyTakeaways
+                .map(
+                  (item) => `
+                  <li class="text-sm text-gray-700 flex items-start gap-2">
+                    <span class="text-[#FF6C37] font-bold mt-0.5">•</span>
+                    <span>${escapeHtml(item)}</span>
+                  </li>`
+                )
+                .join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      if (lesson.isExercisePage) {
+        html += renderExerciseSection();
+      }
+
+      if (lesson.isCertificatePage) {
+        html += renderCertificateSection();
+      }
+
+      document.getElementById('lesson-article').innerHTML = html;
+
+      // Actualizar botones de navegación inferior
+      const btnPrev = document.getElementById('btn-prev');
+      btnPrev.disabled = state.currentPage === 1;
+
+      const btnComplete = document.getElementById('btn-toggle-complete');
+      if (isCompleted) {
+        btnComplete.className =
+          'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100 transition-colors';
+        btnComplete.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600"></i> Lección completada`;
+      } else {
+        btnComplete.className =
+          'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold border bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100 transition-colors';
+        btnComplete.innerHTML = `<i data-lucide="circle" class="w-4 h-4 text-gray-400"></i> Marcar como completada`;
+      }
+
+      const btnNext = document.getElementById('btn-next');
+      if (state.currentPage < 25) {
+        btnNext.className =
+          'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#FF6C37] hover:bg-[#e55a27] text-white shadow-sm transition-colors';
+        btnNext.innerHTML = `Siguiente lección <i data-lucide="chevron-right" class="w-4 h-4"></i>`;
+      } else {
+        btnNext.className =
+          'inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold bg-[#1C272B] hover:bg-gray-800 text-white shadow-sm transition-colors';
+        btnNext.innerHTML = `<i data-lucide="rotate-ccw" class="w-4 h-4"></i> Volver al inicio`;
+      }
+
+      // Inicializar iconos Lucide recién insertados y listeners de copiado
+      lucide.createIcons();
+      bindCopyButtons();
+    }
+
+    // =========================================================================
+    // 7. CONTROLADORES DE INTERACCIÓN
+    // =========================================================================
+    function renderAll() {
+      renderSidebar();
+      renderMainContent();
+    }
+
+    window.selectPage = function (id) {
+      state.currentPage = id;
+      const lesson = LESSONS.find((l) => l.id === id);
+      if (lesson && !state.expandedModules.includes(lesson.moduleId)) {
+        state.expandedModules.push(lesson.moduleId);
+      }
+      setMobileMenu(false);
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.toggleModule = function (modId) {
+      if (state.expandedModules.includes(modId)) {
+        state.expandedModules = state.expandedModules.filter((id) => id !== modId);
+      } else {
+        state.expandedModules.push(modId);
+      }
+      renderSidebar();
+      lucide.createIcons();
+    };
+
+    window.toggleLabTask = function (taskId) {
+      state.labTasks[taskId] = !state.labTasks[taskId];
+      saveState();
+      renderMainContent();
+    };
+
+    window.toggleLabSolution = function () {
+      state.showLabSolution = !state.showLabSolution;
+      renderMainContent();
+    };
+
+    window.updateStudentName = function (val) {
+      state.studentName = val;
+      saveState();
+      const previewEl = document.getElementById('certificate-preview-name');
+      if (previewEl) {
+        previewEl.textContent = val.trim() || 'Tu Nombre Completo Aquí';
+      }
+    };
+
+    function bindCopyButtons() {
+      document.querySelectorAll('.copy-code-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.getAttribute('data-copy-target');
+          const preEl = document.getElementById(targetId);
+          if (!preEl) return;
+          const rawText = preEl.innerText;
+          navigator.clipboard.writeText(rawText).then(() => {
+            btn.innerHTML = `<i data-lucide="check" class="w-3.5 h-3.5 text-emerald-400"></i><span class="text-emerald-300">¡Copiado!</span>`;
+            lucide.createIcons();
+            setTimeout(() => {
+              btn.innerHTML = `<i data-lucide="copy" class="w-3.5 h-3.5"></i><span>Copiar</span>`;
+              lucide.createIcons();
+            }, 2000);
+          });
+        });
+      });
+    }
+
+    function setMobileMenu(open) {
+      state.mobileMenuOpen = open;
+      const sidebar = document.getElementById('sidebar');
+      const overlay = document.getElementById('mobile-overlay');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    // Eventos globales al cargar el DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+        setMobileMenu(!state.mobileMenuOpen);
+      });
+
+      document.getElementById('mobile-overlay').addEventListener('click', () => {
+        setMobileMenu(false);
+      });
+
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderSidebar();
+        lucide.createIcons();
+      });
+
+      document.getElementById('btn-prev').addEventListener('click', () => {
+        if (state.currentPage > 1) {
+          selectPage(state.currentPage - 1);
+        }
+      });
+
+      document.getElementById('btn-toggle-complete').addEventListener('click', () => {
+        const id = state.currentPage;
+        if (state.completedPages.includes(id)) {
+          state.completedPages = state.completedPages.filter((item) => item !== id);
+        } else {
+          state.completedPages.push(id);
+        }
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById('btn-next').addEventListener('click', () => {
+        if (!state.completedPages.includes(state.currentPage)) {
+          state.completedPages.push(state.currentPage);
+        }
+        saveState();
+        if (state.currentPage < 25) {
+          selectPage(state.currentPage + 1);
+        } else {
+          selectPage(1);
+        }
+      });
+
+      document.getElementById('reset-progress-btn').addEventListener('click', () => {
+        state.completedPages = [];
+        state.labTasks = {};
+        state.currentPage = 1;
+        saveState();
+        renderAll();
+      });
+
+      renderAll();
+    });
+  </script>
+</body>
+</html>
